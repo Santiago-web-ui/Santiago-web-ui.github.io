@@ -2476,6 +2476,76 @@ img, svg { max-width: 100%; display: block; }
   text-align: center;
 }
 
+/* COMMENT WALL ------------------------------------------------------------ */
+.comment-wall {
+  margin-top: clamp(48px, 7vw, 88px);
+  padding: clamp(24px, 5vw, 52px);
+  border: 1px solid var(--slate-200);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #f8faff 0%, #eef3ff 100%);
+  box-shadow: 0 24px 70px rgba(20, 38, 78, 0.08);
+}
+.comment-wall__header { max-width: 720px; margin-bottom: 28px; }
+.comment-wall__eyebrow {
+  margin: 0 0 10px; color: var(--blue-700); font-size: 0.78rem; font-weight: 800;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.comment-wall__header h2 {
+  margin: 0; color: var(--navy-950); font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem); line-height: 0.98; letter-spacing: -0.045em;
+}
+.comment-wall__intro { margin: 14px 0 0; color: var(--slate-600); font-size: 1rem; line-height: 1.65; }
+.comment-form {
+  display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr) auto;
+  gap: 14px; align-items: end; padding: 18px; border: 1px solid rgba(39, 84, 220, 0.14);
+  border-radius: 20px; background: rgba(255, 255, 255, 0.86);
+}
+.comment-form__field { min-width: 0; }
+.comment-form__field label {
+  display: block; margin-bottom: 7px; color: var(--navy-950); font-size: 0.78rem;
+  font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.comment-form input, .comment-form textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px; border: 1px solid var(--slate-300);
+  border-radius: 12px; background: #fff; color: var(--navy-950); font: inherit;
+}
+.comment-form textarea { min-height: 48px; max-height: 180px; resize: vertical; }
+.comment-form input:focus, .comment-form textarea:focus {
+  outline: 3px solid rgba(39, 84, 220, 0.18); border-color: var(--blue-600);
+}
+.comment-form .btn { min-height: 48px; white-space: nowrap; }
+.comment-wall__status {
+  min-height: 24px; margin: 12px 2px 0; color: var(--blue-800); font-size: 0.9rem; font-weight: 700;
+}
+.comment-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 22px;
+}
+.comment-card {
+  position: relative; min-width: 0; padding: 22px; border: 1px solid rgba(15, 31, 61, 0.1);
+  border-radius: 18px; background: #fff; box-shadow: 0 10px 26px rgba(20, 38, 78, 0.06);
+}
+.comment-card::before {
+  content: "“"; position: absolute; top: 9px; right: 17px; color: rgba(39, 84, 220, 0.12);
+  font-family: Georgia, serif; font-size: 3.7rem; line-height: 1;
+}
+.comment-card__name { margin: 0 40px 9px 0; color: var(--navy-950); font-size: 0.9rem; font-weight: 850; }
+.comment-card__text {
+  margin: 0; color: var(--slate-600); font-size: 0.96rem; line-height: 1.58;
+  overflow-wrap: anywhere; white-space: pre-wrap;
+}
+.comment-wall__empty {
+  grid-column: 1 / -1; padding: 24px; border: 1px dashed var(--slate-300);
+  border-radius: 16px; color: var(--slate-600); text-align: center;
+}
+@media (max-width: 820px) {
+  .comment-form { grid-template-columns: 1fr; }
+  .comment-form .btn { width: 100%; }
+}
+@media (max-width: 620px) {
+  .comment-wall { border-radius: 20px; }
+  .comment-list { grid-template-columns: 1fr; }
+}
+
 /* ==========================================================================
    12. RESPONSIVE
    ========================================================================== */
@@ -2697,7 +2767,7 @@ img, svg { max-width: 100%; display: block; }
      ========================================================================== -->
 <header class="site-header">
   <div class="masthead">
-    <a class="brand" href="#home" data-tab-link="home" aria-label="Merit Review — go to Home and Executive Summary">
+    <a class="brand" href="#home" data-tab-link="home" aria-label="Merit Review — go to Homepage">
       <span class="brand__mark" aria-hidden="true">MR</span>
       <span>
         <span class="brand__name">Merit Review</span>
@@ -2721,25 +2791,25 @@ img, svg { max-width: 100%; display: block; }
      ========================================================================== -->
 <nav class="tab-bar" aria-label="Report sections">
   <div class="tablist" role="tablist" aria-label="Report sections">
-    <button class="tab" type="button" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" tabindex="0" data-tab="home" data-title="Executive Summary" data-title-es="Resumen ejecutivo" aria-label="Home / Executive Summary">
+    <button class="tab" type="button" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" tabindex="0" data-tab="home" data-title="Homepage" data-title-es="Página principal" aria-label="Homepage">
       <span class="tab__num" aria-hidden="true">01</span>
-      <span class="tab__text"><span class="tab__full">Home / Executive Summary</span><span class="tab__short">Home</span></span>
+      <span class="tab__text"><span class="tab__full">Homepage</span><span class="tab__short">Home</span></span>
     </button>
-    <button class="tab" type="button" id="tab-context" role="tab" aria-selected="false" aria-controls="panel-context" tabindex="-1" data-tab="context" data-title="Context: EBC Chiapas" data-title-es="Contexto: EBC Chiapas" aria-label="Context: EBC Chiapas">
+    <button class="tab" type="button" id="tab-context" role="tab" aria-selected="false" aria-controls="panel-context" tabindex="-1" data-tab="context" data-title="One Minute for Justice" data-title-es="Un minuto por la justicia" aria-label="One Minute for Justice">
       <span class="tab__num" aria-hidden="true">02</span>
-      <span class="tab__text"><span class="tab__full">Context: EBC Chiapas</span><span class="tab__short">Context</span></span>
+      <span class="tab__text"><span class="tab__full">One Minute for Justice</span><span class="tab__short">Justice</span></span>
     </button>
-    <button class="tab" type="button" id="tab-testimonies" role="tab" aria-selected="false" aria-controls="panel-testimonies" tabindex="-1" data-tab="testimonies" data-title="Cases and Testimonies" data-title-es="Casos y testimonios" aria-label="Cases and Testimonies">
+    <button class="tab" type="button" id="tab-testimonies" role="tab" aria-selected="false" aria-controls="panel-testimonies" tabindex="-1" data-tab="testimonies" data-title="Survey" data-title-es="Encuesta" aria-label="Survey">
       <span class="tab__num" aria-hidden="true">03</span>
-      <span class="tab__text"><span class="tab__full">Cases &amp; Testimonies</span><span class="tab__short">Cases</span></span>
+      <span class="tab__text"><span class="tab__full">Survey</span><span class="tab__short">Survey</span></span>
     </button>
-    <button class="tab" type="button" id="tab-analysis" role="tab" aria-selected="false" aria-controls="panel-analysis" tabindex="-1" data-tab="analysis" data-title="Analysis and Data" data-title-es="Análisis y datos" aria-label="Analysis and Data">
+    <button class="tab" type="button" id="tab-analysis" role="tab" aria-selected="false" aria-controls="panel-analysis" tabindex="-1" data-tab="analysis" data-title="Board" data-title-es="Tablero" aria-label="Board">
       <span class="tab__num" aria-hidden="true">04</span>
-      <span class="tab__text"><span class="tab__full">Analysis &amp; Data</span><span class="tab__short">Analysis</span></span>
+      <span class="tab__text"><span class="tab__full">Board</span><span class="tab__short">Board</span></span>
     </button>
-    <button class="tab" type="button" id="tab-action" role="tab" aria-selected="false" aria-controls="panel-action" tabindex="-1" data-tab="action" data-title="Take Action and Resources" data-title-es="Actuar y recursos" aria-label="Take Action and Resources">
+    <button class="tab" type="button" id="tab-action" role="tab" aria-selected="false" aria-controls="panel-action" tabindex="-1" data-tab="action" data-title="Credits and Sources" data-title-es="Créditos y fuentes" aria-label="Credits and Sources">
       <span class="tab__num" aria-hidden="true">05</span>
-      <span class="tab__text"><span class="tab__full">Take Action / Resources</span><span class="tab__short">Action</span></span>
+      <span class="tab__text"><span class="tab__full">Credits and Sources</span><span class="tab__short">Credits</span></span>
     </button>
   </div>
 </nav>
@@ -3323,6 +3393,29 @@ img, svg { max-width: 100%; display: block; }
           </form>
         </div>
       </section>
+
+      <section class="comment-wall" id="comment-wall" aria-labelledby="comment-wall-title">
+        <div class="comment-wall__header">
+          <p class="comment-wall__eyebrow">Community voices</p>
+          <h2 id="comment-wall-title">Comment wall</h2>
+          <p class="comment-wall__intro">Share a respectful opinion about the cases and testimonies. Enter only your name and comment; do not include private or identifying information about other people.</p>
+        </div>
+        <form class="comment-form" id="comment-form">
+          <div class="comment-form__field">
+            <label for="comment-name">Name</label>
+            <input id="comment-name" name="name" type="text" maxlength="60" autocomplete="name" required placeholder="Your name">
+          </div>
+          <div class="comment-form__field">
+            <label for="comment-content">Comment</label>
+            <textarea id="comment-content" name="comment" rows="1" maxlength="500" required placeholder="Write your opinion"></textarea>
+          </div>
+          <button class="btn btn--primary" type="submit">Publish comment <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="comment-wall__status" id="comment-wall-status" role="status" aria-live="polite"></p>
+        <div class="comment-list" id="comment-list" aria-live="polite">
+          <p class="comment-wall__empty">No comments yet. Be the first to share an opinion.</p>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -3647,7 +3740,7 @@ img, svg { max-width: 100%; display: block; }
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand" href="#home" data-tab-link="home" aria-label="Merit Review — go to Home and Executive Summary">
+        <a class="brand" href="#home" data-tab-link="home" aria-label="Merit Review — go to Homepage">
           <span class="brand__mark" aria-hidden="true">MR</span>
           <span>
             <span class="brand__name">Merit Review</span>
@@ -3916,6 +4009,98 @@ img, svg { max-width: 100%; display: block; }
   });
 })();
 
+/* ===========================================================================
+   COMMENT WALL
+   Comments are kept in this browser with localStorage. Visitor input is
+   inserted with textContent so it cannot be interpreted as HTML.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var form = document.getElementById("comment-form");
+  var nameField = document.getElementById("comment-name");
+  var contentField = document.getElementById("comment-content");
+  var list = document.getElementById("comment-list");
+  var status = document.getElementById("comment-wall-status");
+  var storageKey = "merit-review-comments-v1";
+  var comments = [];
+
+  if (!form || !nameField || !contentField || !list || !status) return;
+
+  function isSpanish() { return document.documentElement.lang === "es"; }
+
+  function loadComments() {
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+      comments = Array.isArray(saved) ? saved.filter(function (item) {
+        return item && typeof item.name === "string" && typeof item.comment === "string";
+      }).slice(0, 50) : [];
+    } catch (error) { comments = []; }
+  }
+
+  function saveComments() {
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(comments));
+      return true;
+    } catch (error) { return false; }
+  }
+
+  function renderComments() {
+    list.textContent = "";
+    if (!comments.length) {
+      var empty = document.createElement("p");
+      empty.className = "comment-wall__empty";
+      empty.textContent = isSpanish()
+        ? "Todavía no hay comentarios. Sé la primera persona en compartir una opinión."
+        : "No comments yet. Be the first to share an opinion.";
+      list.appendChild(empty);
+      return;
+    }
+
+    comments.forEach(function (item) {
+      var card = document.createElement("article");
+      var name = document.createElement("h3");
+      var comment = document.createElement("p");
+      card.className = "comment-card";
+      name.className = "comment-card__name";
+      comment.className = "comment-card__text";
+      name.textContent = item.name;
+      comment.textContent = item.comment;
+      card.appendChild(name);
+      card.appendChild(comment);
+      list.appendChild(card);
+    });
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+
+    var name = nameField.value.trim();
+    var comment = contentField.value.trim();
+    if (!name || !comment) return;
+
+    comments.unshift({ name: name.slice(0, 60), comment: comment.slice(0, 500) });
+    comments = comments.slice(0, 50);
+    var stored = saveComments();
+    renderComments();
+    form.reset();
+    status.textContent = stored
+      ? (isSpanish() ? "Tu comentario se publicó en este dispositivo." : "Your comment was published on this device.")
+      : (isSpanish() ? "Tu comentario aparece ahora, pero este navegador no pudo guardarlo." : "Your comment is visible now, but this browser could not save it.");
+    nameField.focus();
+  });
+
+  window.addEventListener("storage", function (event) {
+    if (event.key !== storageKey) return;
+    loadComments();
+    renderComments();
+  });
+
+  loadComments();
+  renderComments();
+})();
+
 /* ==========================================================================
    INLINE VIDEO PLAY OVERLAYS
    The native controls remain available. The overlay only adds an obvious
@@ -3957,16 +4142,14 @@ window.MERIT_I18N = {
     "The EBC Chiapas accountability project": "El proyecto de rendición de cuentas de EBC Chiapas",
     "Special report": "Informe especial",
     "No. 01 · 2026 edition": "N.º 01 · edición 2026",
-    "Home / Executive Summary": "Inicio / Resumen ejecutivo",
+    "Homepage": "Página principal",
     "Home": "Inicio",
-    "Context: EBC Chiapas": "Contexto: EBC Chiapas",
-    "Context": "Contexto",
-    "Cases & Testimonies": "Casos y testimonios",
-    "Cases": "Casos",
-    "Analysis & Data": "Análisis y datos",
-    "Analysis": "Análisis",
-    "Take Action / Resources": "Actuar / Recursos",
-    "Action": "Acción",
+    "One Minute for Justice": "Un minuto por la justicia",
+    "Justice": "Justicia",
+    "Survey": "Encuesta",
+    "Board": "Tablero",
+    "Credits and Sources": "Créditos y fuentes",
+    "Credits": "Créditos",
     "This report uses JavaScript for tab navigation. Please enable JavaScript to move between the five sections.": "Este informe usa JavaScript para la navegación por pestañas. Activa JavaScript para moverte entre las cinco secciones.",
     "Executive summary · EBC Chiapas": "Resumen ejecutivo · EBC Chiapas",
     "Nepotism Allegations at EBC Chiapas:": "Acusaciones de nepotismo en EBC Chiapas:",
@@ -4282,16 +4465,23 @@ window.MERIT_I18N = {
     "Corrections": "Correcciones",
     "Contact": "Contacto",
     "Back to top": "Volver arriba",
-    "Your browser does not support embedded video. Try opening this file in a current version of Chrome, Edge, Firefox or Safari.": "Tu navegador no admite video integrado. Intenta abrir este archivo en una versión actual de Chrome, Edge, Firefox o Safari."
+    "Your browser does not support embedded video. Try opening this file in a current version of Chrome, Edge, Firefox or Safari.": "Tu navegador no admite video integrado. Intenta abrir este archivo en una versión actual de Chrome, Edge, Firefox o Safari.",
+    "Community voices": "Voces de la comunidad",
+    "Comment wall": "Muro de comentarios",
+    "Share a respectful opinion about the cases and testimonies. Enter only your name and comment; do not include private or identifying information about other people.": "Comparte una opinión respetuosa sobre los casos y testimonios. Escribe solo tu nombre y comentario; no incluyas información privada ni datos que identifiquen a otras personas.",
+    "Name": "Nombre",
+    "Comment": "Comentario",
+    "Publish comment": "Publicar comentario",
+    "No comments yet. Be the first to share an opinion.": "Todavía no hay comentarios. Sé la primera persona en compartir una opinión."
   },
   "attributes": {
-    "Merit Review — go to Home and Executive Summary": "Merit Review — ir a Inicio y Resumen ejecutivo",
+    "Merit Review — go to Homepage": "Merit Review — ir a la página principal",
     "Report sections": "Secciones del informe",
-    "Home / Executive Summary": "Inicio / Resumen ejecutivo",
-    "Context: EBC Chiapas": "Contexto: EBC Chiapas",
-    "Cases and Testimonies": "Casos y testimonios",
-    "Analysis and Data": "Análisis y datos",
-    "Take Action and Resources": "Actuar y recursos",
+    "Homepage": "Página principal",
+    "One Minute for Justice": "Un minuto por la justicia",
+    "Survey": "Encuesta",
+    "Board": "Tablero",
+    "Credits and Sources": "Créditos y fuentes",
     "Report at a glance": "Resumen del informe",
     "How to read this report": "Cómo leer este informe",
     "Exterior view of the EBC Chiapas campus in Tuxtla Gutiérrez at dusk, with parked cars and a lit EBC sign.": "Vista exterior del campus EBC Chiapas en Tuxtla Gutiérrez al atardecer, con autos estacionados y un letrero iluminado de EBC.",
@@ -4307,7 +4497,9 @@ window.MERIT_I18N = {
     "Play interview 03, 1 minute 32 seconds": "Reproducir entrevista 03, 1 minuto 32 segundos",
     "A short, non-identifying summary is enough for a first contact.": "Basta un resumen breve y no identificable para un primer contacto.",
     "Encrypted email or another secure channel": "Correo cifrado u otro canal seguro",
-    "Illustrative bar chart comparing perceived nepotism and favoritism themes. Values are an editorial emphasis index, not survey percentages.": "Gráfico de barras ilustrativo que compara temas de nepotismo y favoritismo percibidos. Los valores son un índice editorial de énfasis, no porcentajes de encuesta."
+    "Illustrative bar chart comparing perceived nepotism and favoritism themes. Values are an editorial emphasis index, not survey percentages.": "Gráfico de barras ilustrativo que compara temas de nepotismo y favoritismo percibidos. Los valores son un índice editorial de énfasis, no porcentajes de encuesta.",
+    "Your name": "Tu nombre",
+    "Write your opinion": "Escribe tu opinión"
   },
   "metaDescriptionEs": "Un proyecto estudiantil independiente de Santiago Hernández y Patricio Moscoso que examina acusaciones de nepotismo y favoritismo en el campus de Chiapas de Escuela Bancaria y Comercial (EBC), incluidas tres entrevistas grabadas. Solo acusaciones y percepciones públicas; no es una conclusión jurídica.",
   "titleEs": "Acusaciones de nepotismo en EBC Chiapas | Merit Review"
